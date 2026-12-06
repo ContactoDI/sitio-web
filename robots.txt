@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://proyectadi.com/sitemap.xml
