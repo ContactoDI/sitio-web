@@ -8,6 +8,7 @@
 <meta property="og:title" content="Proyecta DI · Diseño industrial y energía solar"><meta property="og:site_name" content="Proyecta DI"><link rel="canonical" href="https://proyectadi.com/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Proyecta DI","alternateName":"Proyecta Diseño Industrial","url":"https://proyectadi.com/"}</script><meta property="og:description" content="Del dicho al hecho. Diseño industrial y energía solar."><meta property="og:image" content="w01.webp">
 <link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3"><link rel="apple-touch-icon" href="/favicon-192.png?v=3">
 
+<script>document.documentElement.className+=" js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap">
 <style>
@@ -17,11 +18,66 @@ a:focus-visible,button:focus-visible{outline:3px solid #1F1F1E;outline-offset:3p
 .dk a:focus-visible{outline-color:#FFCD02}
 .nav-links{display:flex}.burger{display:none}
 @media(max-width:860px){.nav-links{display:none}.burger{display:flex}}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
-.ph{transition:transform .6s ease}.card:hover .ph{transform:scale(1.03)}
-.clip{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.rv{animation:none}.ph{transition:none}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.clip img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rz:not(.in) img{transform:scale(1.12)}
+.card:hover .clip img{transform:scale(1.04)}
+#hdr{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s}
+#hdr.sc{box-shadow:0 8px 28px rgba(0,0,0,.07)}
+a[style*="min-height:52px"],a[style*="padding:11px 22px"]{transition:transform .25s ease,box-shadow .25s ease}
+a[style*="min-height:52px"]:hover,a[style*="padding:11px 22px"]:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.card{transition:transform .35s ease}.card:hover{transform:translateY(-3px)}
+#chips button{transition:background .25s,color .25s,border-color .25s}
+.hl{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:rgba(255,255,255,.82);font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px;transition:color .2s,border-color .2s}
+.hl:hover{color:#fff;border-color:#FFCD02}
+.hl i{width:8px;height:8px;background:#FFCD02;display:inline-block}
+.nv-c{display:inline-flex;align-items:center;gap:8px}.nv-c i{width:7px;height:7px;background:#FFCD02;display:inline-block;box-shadow:0 0 0 0 rgba(255,205,2,.6);animation:pl 2.4s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,205,2,.55)}70%{box-shadow:0 0 0 8px rgba(255,205,2,0)}100%{box-shadow:0 0 0 0 rgba(255,205,2,0)}}
+#steps{position:relative}
+@media(min-width:1200px){#steps:before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:#FFCD02;transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}#steps.in:before{transform:none}#steps li{border-top:0!important;padding-top:0!important;position:relative}}
+.calc{background:#ECE9E2;border-radius:12px;padding:clamp(24px,4vw,52px)}
+.cg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,56px);margin-top:36px;align-items:start}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
+.cl{display:block;font-weight:600;font-size:15px;margin:0 0 12px}
+.cf{margin-bottom:30px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #CFCBC2;background:transparent;font-family:Poppins,sans-serif;font-weight:500;font-size:14px;color:#1F1F1E;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.opt:hover{border-color:#1F1F1E}
+.opt[aria-pressed=true]{background:#000;color:#FFCD02;border-color:#000}
+.kw{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.kw input[type=number]{width:140px;min-height:48px;border:1px solid #CFCBC2;border-radius:4px;background:#F6F4EF;font-family:Poppins,sans-serif;font-weight:600;font-size:1.1rem;padding:0 14px;color:#1F1F1E;box-sizing:border-box}
+.kw span{color:#5C5A55;font-size:14px}
+input[type=range]{width:100%;accent-color:#000}
+.hint{margin:8px 0 0;font-size:13px;color:#5C5A55}
+.res{background:#000;color:#fff;border-radius:12px;padding:clamp(22px,3vw,36px)}
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:560px){.sys{grid-template-columns:minmax(0,1fr)}}
+.sc{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.sc h4{margin:0;font-weight:600;font-size:1rem}
+.sc .t{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:500}
+.big{font-weight:600;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;letter-spacing:-.02em}
+.big small{font-size:1.3rem;font-weight:500;margin-left:2px}
+.meter{height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:#FFCD02;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.sc ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:rgba(255,255,255,.82)}
+.sc li b{color:#fff;font-weight:600}
+.note{font-size:12px;color:rgba(255,255,255,.6);margin:18px 0 0;line-height:1.5}
+.lead-f{margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
+.lead-f h4{margin:0 0 4px;font-size:1.15rem;font-weight:600}
+.lead-f p{margin:0 0 16px;font-size:14px;color:rgba(255,255,255,.75)}
+.fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.fr{grid-template-columns:minmax(0,1fr)}}
+.fr input{min-height:48px;border:1px solid rgba(255,255,255,.35);border-radius:4px;background:transparent;color:#fff;font-family:Poppins,sans-serif;font-size:15px;padding:0 14px;box-sizing:border-box;width:100%}
+.fr input::placeholder{color:rgba(255,255,255,.55)}
+.fr input:focus{outline:3px solid #FFCD02;outline-offset:2px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.sb{display:inline-flex;align-items:center;min-height:52px;background:#FFCD02;color:#000;font-family:Poppins,sans-serif;font-weight:600;font-size:15px;padding:0 28px;border:0;border-radius:4px;cursor:pointer;margin-top:14px;transition:transform .25s,box-shadow .25s}
+.sb:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,205,2,.25)}
+.ok{display:none}.ok.on{display:block}
+.err{color:#FFCD02;font-size:13px;margin:10px 0 0;min-height:1em}
+.lg{font-size:12px;color:rgba(255,255,255,.55);margin:12px 0 0}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .rz img{transition:none!important;opacity:1!important;transform:none!important}.nv-c i{animation:none}.meter i{transition:none}#steps:before{transition:none!important}.card,.card:hover{transform:none}}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media(max-width:600px){h1{font-size:2.2rem!important}h2{font-size:1.6rem!important}h3{font-size:1.3rem!important}p{font-size:1rem!important}[style*="font-size:1.6rem"]{font-size:1.3rem!important}[style*="font-size:1.25rem"]{font-size:1.1rem!important}}
@@ -31,11 +87,11 @@ img[style*="aspect-ratio"]{aspect-ratio:3/2!important;min-height:0!important;hei
 <body>
 <div style="font-family:'Poppins',sans-serif;color:#1F1F1E;background:#F6F4EF;line-height:1.6">
 
-<header style="position:sticky;top:0;z-index:50;background:rgba(246,244,239,.94);border-bottom:1px solid #CFCBC2">
+<header id="hdr" style="position:sticky;top:0;z-index:50;background:rgba(246,244,239,.94);border-bottom:1px solid #CFCBC2">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)">
 <a href="#inicio" style="display:flex"><img src="logo.png" alt="Proyecta Diseño Industrial" style="height:38px;width:auto"></a>
 <nav class="nav-links" aria-label="Principal" style="gap:30px;align-items:center;font-weight:500;font-size:14px">
-<a href="#diseno" style="text-decoration:none">Diseño Industrial</a><a href="#energia" style="text-decoration:none">Energía</a><a href="#proceso" style="text-decoration:none">Proceso</a><a href="#proyectos" style="text-decoration:none">Proyectos</a>
+<a href="#diseno" style="text-decoration:none">Diseño Industrial</a><a href="#energia" style="text-decoration:none">Energía</a><a href="#proceso" style="text-decoration:none">Proceso</a><a href="#proyectos" style="text-decoration:none">Proyectos</a><a href="#calculadora" class="nv-c" style="text-decoration:none"><i aria-hidden="true"></i>Calculadora</a>
 <a href="#contacto" style="text-decoration:none;background:#FFCD02;color:#000000;font-weight:600;padding:11px 22px;border-radius:4px">Contacto</a>
 </nav>
 <button class="burger" id="burger" aria-label="Menú" aria-expanded="false" style="align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #1F1F1E;background:transparent;border-radius:4px;cursor:pointer;padding:0">
@@ -44,6 +100,7 @@ img[style*="aspect-ratio"]{aspect-ratio:3/2!important;min-height:0!important;hei
 </div>
 <div id="mm" hidden class="dk" style="background:#000000;color:#FFFFFF;display:flex;flex-direction:column;padding:8px 20px 24px">
 <a href="#diseno" class="mc" style="text-decoration:none;font-weight:600;font-size:1.2rem;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2)">Diseño Industrial</a><a href="#energia" class="mc" style="text-decoration:none;font-weight:600;font-size:1.2rem;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2)">Energía</a><a href="#proceso" class="mc" style="text-decoration:none;font-weight:600;font-size:1.2rem;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2)">Proceso</a><a href="#proyectos" class="mc" style="text-decoration:none;font-weight:600;font-size:1.2rem;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2)">Proyectos</a>
+<a href="#calculadora" class="mc" style="text-decoration:none;font-weight:600;font-size:1.2rem;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2)">Calculadora</a>
 <a href="#contacto" class="mc" style="text-decoration:none;font-weight:600;font-size:1.2rem;padding:16px 0;color:#FFCD02">Contacto</a>
 </div>
 </header>
@@ -57,28 +114,29 @@ img[style*="aspect-ratio"]{aspect-ratio:3/2!important;min-height:0!important;hei
 <img src="mesh-negro.svg" alt="" aria-hidden="true" style="position:absolute;right:-4%;top:-10%;width:min(70%,900px);opacity:.35;pointer-events:none">
 <div style="position:relative;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 420px;min-width:0">
-<div style="display:flex;align-items:center;gap:14px;margin-bottom:28px"><div aria-hidden="true" style="width:48px;height:4px;background:#FFCD02"></div><div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)">Rosario · Santa Fe</div></div>
-<h1 style="margin:0;font-weight:600;font-size:clamp(2.6rem,7.5vw,6rem);line-height:1;letter-spacing:-.025em;max-width:11ch">Del dicho al hecho.</h1>
-<p style="margin:28px 0 36px;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.6;max-width:44ch;color:rgba(255,255,255,.82)">Diseñamos, desarrollamos y prototipamos productos para la industria. Y llevamos energía solar a fábricas y campo.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px">
+<div class="rv" style="display:flex;align-items:center;gap:14px;margin-bottom:28px"><div aria-hidden="true" style="width:48px;height:4px;background:#FFCD02"></div><div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)">Rosario · Santa Fe</div></div>
+<h1 class="rv" style="--d:.1s;margin:0;font-weight:600;font-size:clamp(2.6rem,7.5vw,6rem);line-height:1;letter-spacing:-.025em;max-width:11ch">Del dicho al hecho.</h1>
+<p class="rv" style="--d:.2s;margin:28px 0 36px;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.6;max-width:44ch;color:rgba(255,255,255,.82)">Diseñamos, desarrollamos y prototipamos productos para la industria. Y llevamos energía solar a fábricas y campo.</p>
+<div class="rv" style="--d:.3s;display:flex;flex-wrap:wrap;gap:14px">
 <a href="#proyectos" style="display:inline-flex;align-items:center;min-height:52px;background:#FFCD02;color:#000000;font-weight:600;font-size:15px;padding:0 28px;text-decoration:none;border-radius:4px;box-sizing:border-box">Ver proyectos</a>
 <a href="https://wa.me/5493465592993" style="display:inline-flex;align-items:center;min-height:52px;border:1px solid rgba(255,255,255,.6);color:#FFFFFF;font-weight:600;font-size:15px;padding:0 26px;text-decoration:none;border-radius:4px;box-sizing:border-box">Contanos tu idea</a>
 </div>
+<a class="hl rv" href="#calculadora" style="--d:.4s"><i aria-hidden="true"></i>¿Cuánto podés bajar tu factura de luz? Calculalo</a>
 </div>
-<div style="flex:1 1 320px;min-width:0"><div class="clip" style="border-radius:8px"><img src="w01.webp" alt="" loading="eager" fetchpriority="high" style="display:block;width:100%;aspect-ratio:4/3;min-height:240px;object-fit:cover"></div></div>
+<div class="rv" style="--d:.25s;flex:1 1 320px;min-width:0"><div class="clip rz" style="border-radius:8px"><img src="w01.webp" alt="" loading="eager" fetchpriority="high" style="display:block;width:100%;aspect-ratio:4/3;min-height:240px;object-fit:cover"></div></div>
 </div>
 </div>
 </section>
 
 <section id="diseno" style="display:flex;flex-wrap:wrap;gap:28px;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(56px,8vw,104px);padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)">
 <a class="card rv" href="#proyectos" style="flex:1 1 320px;min-width:0;text-decoration:none;color:#1F1F1E;display:flex;flex-direction:column;gap:20px">
-<div class="clip" style="border-radius:8px"><img src="w02.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:200px;object-fit:cover"></div>
+<div class="clip rz" style="border-radius:8px"><img src="w02.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:200px;object-fit:cover"></div>
 <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-top:1px solid #CFCBC2;padding-top:18px">
 <div><div style="font-weight:600;font-size:1.6rem;line-height:1.15">Diseño Industrial</div>
 <p style="margin:8px 0 0;max-width:38ch;color:#5C5A55">Ingeniería, desarrollo, prototipado y renderizado de producto.</p></div><span aria-hidden="true" style="font-weight:600;font-size:1.3rem;background:#000000;color:#FFCD02;width:44px;height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none">→</span>
 </div></a>
 <a class="card rv" href="#energia" style="flex:1 1 320px;min-width:0;text-decoration:none;color:#1F1F1E;display:flex;flex-direction:column;gap:20px">
-<div class="clip" style="border-radius:8px"><img src="w03.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:200px;object-fit:cover"></div>
+<div class="clip rz" style="border-radius:8px"><img src="w03.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:200px;object-fit:cover"></div>
 <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-top:1px solid #CFCBC2;padding-top:18px">
 <div><div style="font-weight:600;font-size:1.6rem;line-height:1.15">Proyecta Energía</div>
 <p style="margin:8px 0 0;max-width:38ch;color:#5C5A55">Energía solar fotovoltaica para industria, tambos, feedlots y avícolas.</p></div><span aria-hidden="true" style="font-weight:600;font-size:1.3rem;background:#000000;color:#FFCD02;width:44px;height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none">→</span>
@@ -91,13 +149,13 @@ img[style*="aspect-ratio"]{aspect-ratio:3/2!important;min-height:0!important;hei
 <div role="group" aria-label="Filtrar por sector" id="chips" style="display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px"></div>
 <div id="cases" style="display:flex;flex-wrap:wrap;gap:40px 28px"></div>
 
-<div style="margin-top:72px;background:#ECE9E2;border-radius:12px;padding:clamp(24px,4vw,52px)">
+<div class="rv" style="margin-top:72px;background:#ECE9E2;border-radius:12px;padding:clamp(24px,4vw,52px)">
 <div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5C5A55">Caso destacado</div>
 <h3 style="margin:10px 0 28px;font-weight:600;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15">De la idea a la pieza: perfiles de aluminio</h3>
 <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
-<div style="flex:1 1 220px;min-width:0"><div class="clip" style="border-radius:8px"><img src="w14.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:150px;object-fit:cover"></div><div style="font-weight:600;margin-top:12px">01 · Boceto</div></div>
-<div style="flex:1 1 220px;min-width:0"><div class="clip" style="border-radius:8px"><img src="w15.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:150px;object-fit:cover"></div><div style="font-weight:600;margin-top:12px">02 · Render</div></div>
-<div style="flex:1 1 220px;min-width:0"><div class="clip" style="border-radius:8px"><img src="w16.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:150px;object-fit:cover"></div><div style="font-weight:600;margin-top:12px">03 · Pieza</div></div>
+<div class="rv" style="flex:1 1 220px;min-width:0"><div class="clip rz" style="border-radius:8px"><img src="w14.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:150px;object-fit:cover"></div><div style="font-weight:600;margin-top:12px">01 · Boceto</div></div>
+<div class="rv" style="--d:.12s;flex:1 1 220px;min-width:0"><div class="clip rz" style="border-radius:8px"><img src="w15.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:150px;object-fit:cover"></div><div style="font-weight:600;margin-top:12px">02 · Render</div></div>
+<div class="rv" style="--d:.24s;flex:1 1 220px;min-width:0"><div class="clip rz" style="border-radius:8px"><img src="w16.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:150px;object-fit:cover"></div><div style="font-weight:600;margin-top:12px">03 · Pieza</div></div>
 </div>
 </div>
 </section>
@@ -110,21 +168,63 @@ img[style*="aspect-ratio"]{aspect-ratio:3/2!important;min-height:0!important;hei
 </section>
 
 <section id="energia" style="padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px);padding-bottom:clamp(56px,8vw,104px)">
-<div class="dk" style="position:relative;overflow:hidden;background:#1F1F1E;color:#FFFFFF;border-radius:12px;padding:clamp(40px,7vw,96px) clamp(20px,4vw,64px)">
+<div class="dk rv" style="position:relative;overflow:hidden;background:#1F1F1E;color:#FFFFFF;border-radius:12px;padding:clamp(40px,7vw,96px) clamp(20px,4vw,64px)">
 <img src="patron-p.png" alt="" aria-hidden="true" style="position:absolute;right:-6%;top:-6%;width:min(46%,520px);opacity:.22;pointer-events:none">
 <div style="position:relative">
 <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px"><div aria-hidden="true" style="width:48px;height:4px;background:#FFCD02"></div><div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FFCD02">Proyecta Energía</div></div>
 <h2 style="margin:0;font-weight:600;font-size:clamp(2.1rem,5.5vw,4.2rem);line-height:1.05;letter-spacing:-.02em;max-width:16ch">Energía solar para industria y campo.</h2>
 <p style="margin:24px 0 0;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.6;max-width:52ch;color:rgba(255,255,255,.82)">Sistemas fotovoltaicos dimensionados según tu consumo. Menos gasto en energía, más previsibilidad.</p>
-<ul style="list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px"><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Feedlot</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Tambo</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Avícola</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Porcino</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Industria</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Municipios y comunas</li></ul>
+<ul id="sect" style="list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px"><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Feedlot</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Tambo</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Avícola</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Porcino</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Industria</li><li style="border:1px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px">Municipios y comunas</li></ul>
 <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:48px">
-<div style="flex:1 1 300px;min-width:0"><div class="clip" style="border-radius:8px"><img src="w17.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:200px;object-fit:cover"></div></div>
-<div style="flex:1 1 300px;min-width:0"><div class="clip" style="border-radius:8px"><img src="w18.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:200px;object-fit:cover"></div></div>
+<div class="rv" style="flex:1 1 300px;min-width:0"><div class="clip rz" style="border-radius:8px"><img src="w17.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:200px;object-fit:cover"></div></div>
+<div class="rv" style="--d:.15s;flex:1 1 300px;min-width:0"><div class="clip rz" style="border-radius:8px"><img src="w18.webp" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;min-height:200px;object-fit:cover"></div></div>
 </div>
-<div style="margin-top:48px;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
-<div style="flex:1 1 320px;min-width:0"><div style="font-weight:600;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.2">Mostranos tu consumo.</div>
-<p style="margin:10px 0 0;max-width:46ch;color:rgba(255,255,255,.82)">Con tu consumo mensual te decimos cuántos paneles necesitás y cuánto ahorrás. Sin compromiso.</p></div>
-<a href="https://wa.me/5493465592993?text=Hola%2C%20quiero%20mostrarles%20mi%20consumo%20para%20un%20sistema%20solar." style="display:inline-flex;align-items:center;min-height:52px;background:#FFCD02;color:#000000;font-weight:600;font-size:15px;padding:0 28px;text-decoration:none;border-radius:4px;box-sizing:border-box">Mostrar mi consumo</a>
+<div class="rv" style="margin-top:48px;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 320px;min-width:0"><div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FFCD02;margin-bottom:10px">Calculadora solar</div><div style="font-weight:600;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.2">Calculá cuánto podés bajar tu consumo.</div>
+<p style="margin:10px 0 0;max-width:46ch;color:rgba(255,255,255,.82)">Tres datos y en un minuto ves qué sistema necesitás. Sin compromiso.</p></div>
+<a href="#calculadora" style="display:inline-flex;align-items:center;min-height:52px;background:#FFCD02;color:#000000;font-weight:600;font-size:15px;padding:0 28px;text-decoration:none;border-radius:4px;box-sizing:border-box">Usar la calculadora</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="calculadora" style="padding-bottom:clamp(56px,8vw,104px);padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)">
+<div class="calc">
+<div class="rv" style="margin-bottom:24px"><div aria-hidden="true" style="width:48px;height:4px;background:#FFCD02"></div></div>
+<h2 class="rv" style="margin:0;font-weight:600;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.02em;line-height:1.1;max-width:18ch">Calculadora solar</h2>
+<p class="rv" style="margin:16px 0 0;max-width:56ch;color:#5C5A55">Tres datos y ves cuántos paneles necesitás y cuánto baja tu consumo de la red. Estimación orientativa, sin compromiso.</p>
+<div class="cg">
+<div>
+<div class="cf rv"><span class="cl" id="l1">1. ¿Qué tipo de establecimiento?</span><div class="ops" id="osec" role="group" aria-labelledby="l1"></div></div>
+<div class="cf rv" style="--d:.08s"><label class="cl" for="kwn">2. ¿Cuánto consumís por mes?</label>
+<div class="kw"><input type="number" id="kwn" min="100" max="500000" step="100" inputmode="numeric"><span>kWh por mes</span></div>
+<input type="range" id="kwr" min="0" max="1000" step="1" aria-label="Consumo mensual en kWh">
+<p class="hint">Lo ves en tu factura de electricidad. El valor inicial es solo un ejemplo.</p></div>
+<div class="cf rv" style="--d:.16s"><span class="cl" id="l3">3. ¿Cuánto querés cubrir con solar?</span><div class="ops" id="ocov" role="group" aria-labelledby="l3"></div></div>
+</div>
+<div class="res rv" style="--d:.12s" aria-live="polite">
+<div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FFCD02">Tu resultado estimado</div>
+<div class="sys">
+<div class="sc"><span class="t">Opción A</span><h4>Solar conectada a la red</h4>
+<div class="big"><span id="pa">0</span><small>%</small></div><div style="font-size:13px;color:rgba(255,255,255,.75);margin-top:-4px">menos consumo de la red</div>
+<div class="meter"><i id="ma"></i></div>
+<ul><li>Sistema: <b id="ka">0</b> kWp · <b id="na">0</b> paneles</li><li>Superficie: <b id="sa">0</b> m²</li><li>Generás: <b id="ga">0</b> MWh/año</li><li>Evitás: <b id="ea">0</b> kWh/mes</li></ul></div>
+<div class="sc"><span class="t">Opción B</span><h4>Solar + baterías</h4>
+<div class="big"><span id="pb">0</span><small>%</small></div><div style="font-size:13px;color:rgba(255,255,255,.75);margin-top:-4px">menos consumo de la red</div>
+<div class="meter"><i id="mb"></i></div>
+<ul><li>Mismo sistema + baterías de <b id="bb">0</b> kWh</li><li>Respaldo ante cortes de luz</li><li>Evitás: <b id="eb">0</b> kWh/mes</li></ul></div>
+</div>
+<p class="note">Estimación para el centro del país con el consumo y la cobertura elegidos. El dimensionamiento final requiere ver tus facturas y el lugar de instalación. Excedentes: se inyectan a la red donde la distribuidora lo habilita.</p>
+<form class="lead-f" id="lf" novalidate>
+<div id="lf1"><h4>Recibí el detalle por mail</h4><p>Te enviamos este resultado con más información y qué datos necesitamos para una propuesta a medida. Sin compromiso.</p>
+<div class="fr"><input id="fn" name="nombre" placeholder="Nombre" autocomplete="name" aria-label="Nombre"><input id="fm" name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><input id="ft" name="tel" placeholder="WhatsApp (opcional)" autocomplete="tel" inputmode="tel" aria-label="WhatsApp, opcional"><input id="fl" name="loc" placeholder="Localidad (opcional)" autocomplete="address-level2" aria-label="Localidad, opcional"></div>
+<input class="hp" id="fw" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="err" id="fe" role="alert"></div>
+<button class="sb" type="submit">Enviarme el resultado por mail</button>
+<p class="lg">Usamos tus datos solo para enviarte el resultado y responderte. Guardamos también el cálculo que hiciste.</p></div>
+<div class="ok" id="lf2"><h4>¡Listo! Te lo enviamos por mail.</h4><p id="okm">Revisá tu bandeja de entrada (y spam). Te escribimos en el día. Si preferís, adelantá tu consulta por WhatsApp.</p>
+<a id="wa" href="https://wa.me/5493465592993" style="display:inline-flex;align-items:center;min-height:52px;background:#FFCD02;color:#000000;font-weight:600;font-size:15px;padding:0 28px;text-decoration:none;border-radius:4px;box-sizing:border-box">Escribinos por WhatsApp</a></div>
+</form>
 </div>
 </div>
 </div>
@@ -133,15 +233,15 @@ img[style*="aspect-ratio"]{aspect-ratio:3/2!important;min-height:0!important;hei
 <section style="padding-bottom:clamp(56px,7vw,96px);padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)">
 <div class="rv" style="margin-bottom:24px"><div aria-hidden="true" style="width:48px;height:4px;background:#FFCD02"></div></div>
 <h2 class="rv" style="margin:0;font-weight:600;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.02em;line-height:1.1">Trabajamos con</h2>
-<div style="margin:32px 0 14px"><div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5C5A55">Diseño Industrial</div></div>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Aguado y Cía</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">SAI S.A.</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Mixawood</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Sustentar</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Briket</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Pinas SRL</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Orio Steel</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Licita Resources</span></div>
-<div style="margin:32px 0 14px"><div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5C5A55">Proyecta Energía</div></div>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Coop. La Angelita</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Scheimberg Vidrios</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Best Cold</span></div>
+<div class="rv" style="margin:32px 0 14px"><div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5C5A55">Diseño Industrial</div></div>
+<div class="rv" id="cl1" style="display:flex;flex-wrap:wrap;gap:12px"><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Aguado y Cía</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">SAI S.A.</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Mixawood</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Sustentar</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Briket</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Pinas SRL</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Orio Steel</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Licita Resources</span></div>
+<div class="rv" style="margin:32px 0 14px"><div style="font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5C5A55">Proyecta Energía</div></div>
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:12px"><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Coop. La Angelita</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Scheimberg Vidrios</span><span style="background:#ECE9E2;padding:14px 24px;border-radius:8px;font-weight:600;font-size:1.05rem">Best Cold</span></div>
 </section>
 
 <footer id="contacto" class="dk" style="position:relative;overflow:hidden;margin:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);background:#000000;color:#FFFFFF;border-radius:12px;padding:clamp(40px,7vw,96px) clamp(20px,5vw,72px) 32px">
 <img src="patron-p.png" alt="" aria-hidden="true" style="position:absolute;right:-4%;bottom:-8%;width:min(36%,420px);opacity:.18;pointer-events:none">
-<div style="position:relative;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+<div class="rv" style="position:relative;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
 <div style="flex:1 1 360px;min-width:0">
 <h2 style="margin:0;font-weight:600;font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;max-width:14ch">¿Tenés un proyecto?</h2>
 <p style="margin:20px 0 32px;font-size:1.1rem;max-width:44ch;color:rgba(255,255,255,.82)">Contanos qué necesitás. Respondemos en el día.</p>
@@ -161,16 +261,81 @@ img[style*="aspect-ratio"]{aspect-ratio:3/2!important;min-height:0!important;hei
 <script>
 (function(){
 var C=[{"src": "w04.webp", "name": "Sistema de perfiles de aluminio", "sector": "Industria"}, {"src": "w05.webp", "name": "Termoformadora", "sector": "Industria"}, {"src": "w06.webp", "name": "Tolva roll off", "sector": "Industria"}, {"src": "w07.webp", "name": "Cabina de polvo", "sector": "Industria"}, {"src": "w08.webp", "name": "Masa de rueda", "sector": "Industria"}, {"src": "w09.webp", "name": "Mesa de teqball", "sector": "Producto"}, {"src": "w10.webp", "name": "Estructura para pileta climatizada", "sector": "Producto"}, {"src": "w11.webp", "name": "Paneles en planta industrial", "sector": "Energía"}, {"src": "w12.webp", "name": "Solar para cámara frigorífica", "sector": "Energía"}, {"src": "w13.webp", "name": "Solar para cooperativa eléctrica", "sector": "Energía"}],S=[["01", "Idea", "Entendemos qué necesitás y para quién."], ["02", "Boceto", "Primeras formas y soluciones sobre papel."], ["03", "Render", "Imágenes realistas para decidir con certeza."], ["04", "Prototipo", "Pieza física o digital para validar antes de producir."], ["05", "Producción", "Planos y acompañamiento hasta la planta."]],sec='Todos';
-var chips=document.getElementById('chips'),cases=document.getElementById('cases');
+var chips=document.getElementById('chips'),cases=document.getElementById('cases');var io=null;
 function draw(){
  chips.innerHTML=['Todos','Industria','Producto','Energía'].map(function(l){var on=sec===l;return '<button data-s="'+l+'" aria-pressed="'+on+'" style="min-height:44px;padding:0 22px;border-radius:999px;border:1px solid '+(on?'#000000':'#CFCBC2')+';font-family:Poppins,sans-serif;font-weight:500;font-size:14px;cursor:pointer;background:'+(on?'#000000':'transparent')+';color:'+(on?'#FFCD02':'#1F1F1E')+'">'+l+'</button>'}).join('');
- cases.innerHTML=C.filter(function(p){return sec==='Todos'||p.sector===sec}).map(function(p){return '<article class="card" style="flex:1 1 280px;max-width:100%;min-width:0"><div class="clip" style="border-radius:8px"><img src="'+p.src+'" alt="'+p.name+'" loading="lazy" width="1000" height="750" style="display:block;width:100%;aspect-ratio:4/3;min-height:180px;object-fit:cover"></div><div style="display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#1F1F1E"><span aria-hidden="true" style="width:8px;height:8px;background:#FFCD02;display:inline-block"></span>'+p.sector+'</span><span style="font-size:12px;color:#5C5A55">Render conceptual</span></div><div style="font-weight:600;font-size:1.25rem;margin-top:6px;line-height:1.25">'+p.name+'</div></article>'}).join('');
+ cases.innerHTML=C.filter(function(p){return sec==='Todos'||p.sector===sec}).map(function(p){return '<article class="card rv" style="flex:1 1 280px;max-width:100%;min-width:0"><div class="clip rz" style="border-radius:8px"><img src="'+p.src+'" alt="'+p.name+'" loading="lazy" width="1000" height="750" style="display:block;width:100%;aspect-ratio:4/3;min-height:180px;object-fit:cover"></div><div style="display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#1F1F1E"><span aria-hidden="true" style="width:8px;height:8px;background:#FFCD02;display:inline-block"></span>'+p.sector+'</span><span style="font-size:12px;color:#5C5A55">Render conceptual</span></div><div style="font-weight:600;font-size:1.25rem;margin-top:6px;line-height:1.25">'+p.name+'</div></article>'}).join('');
+ if(window.__obs)window.__obs();
 }
 chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b){sec=b.getAttribute('data-s');draw()}});
-document.getElementById('steps').innerHTML=S.map(function(s){return '<li class="rv" style="flex:1 1 180px;min-width:0;border-top:1px solid #CFCBC2;padding-top:20px"><div style="width:44px;height:44px;border-radius:4px;background:#000000;color:#FFCD02;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1rem">'+s[0]+'</div><div style="font-weight:600;font-size:1.2rem;margin:16px 0 6px">'+s[1]+'</div><p style="margin:0;font-size:15px;line-height:1.55;color:#5C5A55">'+s[2]+'</p></li>'}).join('');
+document.getElementById('steps').innerHTML=S.map(function(s){return '<li class="rv" style="--d:'+(S.indexOf(s)*.12)+'s;flex:1 1 180px;min-width:0;border-top:1px solid #CFCBC2;padding-top:20px"><div style="width:44px;height:44px;border-radius:4px;background:#000000;color:#FFCD02;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1rem">'+s[0]+'</div><div style="font-weight:600;font-size:1.2rem;margin:16px 0 6px">'+s[1]+'</div><p style="margin:0;font-size:15px;line-height:1.55;color:#5C5A55">'+s[2]+'</p></li>'}).join('');
 draw();
 var bg=document.getElementById('burger'),mm=document.getElementById('mm');
 bg.addEventListener('click',function(){var h=mm.hidden;mm.hidden=!h;bg.setAttribute('aria-expanded',String(h))});
+
+/* ---- reveal (todos los navegadores) ---- */
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function obs(){
+ var els=document.querySelectorAll('.rv:not(.in),.rz:not(.in)');
+ if(RM||!('IntersectionObserver' in window)){Array.prototype.forEach.call(els,function(e){e.classList.add('in')});return}
+ if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ Array.prototype.forEach.call(els,function(e){io.observe(e)});
+}
+window.__obs=obs;
+var stp=document.getElementById('steps');if(stp)stp.classList.add('rz');
+obs();
+var hd=document.getElementById('hdr');
+function onsc(){hd.classList.toggle('sc',window.scrollY>8)}window.addEventListener('scroll',onsc,{passive:true});onsc();
+/* ---- calculadora ---- */
+var EP='https://script.google.com/macros/s/AKfycbzGBHeH9RTKsihL4iSpPPUfYYbsKSlTKCmJqN0yWltAVjxHeDcQcSo3YV0gEIpC6pgCCw/exec';/* URL del registro (Apps Script) */
+var SEC=[['tambo','Tambo',3000,.55],['feedlot','Feedlot',6000,.7],['avicola','Avícola',8000,.65],['porcino','Porcino',8000,.65],['industria','Industria',20000,.75],['comuna','Comuna o municipio',10000,.65],['casa','Casa o residencia',400,.35],['otro','Otro',5000,.6]];
+var COV=[[.5,'50%'],[.75,'75%'],[1,'100%']];
+var GEN=1623,MOD=.62,AREA=2.7;
+var st={sec:0,kwh:SEC[0][2],cov:.75};
+var SID='';try{SID=sessionStorage.getItem('sid')||'';if(!SID){SID=Math.random().toString(36).slice(2,10);sessionStorage.setItem('sid',SID)}}catch(e){SID=Math.random().toString(36).slice(2,10)}
+function lg(o){if(!EP)return;o.ts=new Date().toISOString();o.sid=SID;o.ref=document.referrer||'';try{fetch(EP,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(o)})}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var nf=function(n,d){return n.toLocaleString('es-AR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+function calc(){
+ var sc=SEC[st.sec],annual=st.kwh*12,k0=st.cov*annual/GEN,mods=Math.max(1,Math.ceil(k0/MOD)),kWp=mods*MOD,G=kWp*GEN;
+ var A=Math.min(G,sc[3]*annual),bat=Math.max(5,Math.ceil(.25*annual/365/5)*5),sh=Math.max(0,Math.min(G-A,bat*.9*300,annual-A)),B=A+sh;
+ return {mods:mods,kWp:kWp,G:G,A:A,B:B,bat:bat,pa:Math.round(A/annual*100),pb:Math.round(B/annual*100),annual:annual};
+}
+function p2k(p){var v=Math.pow(10,2+3*p/1000),st=v<1000?10:v<5000?50:v<20000?100:500;return Math.max(100,Math.round(v/st)*st)}
+function k2p(k){return Math.round((Math.log(Math.max(100,Math.min(100000,k)))/Math.LN10-2)/3*1000)}
+var cur={};
+function tween(id,to,d,suf){var el=$(id),from=cur[id]||0;cur[id]=to;if(RM){el.textContent=nf(to,d);return}var t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/600),v=from+(to-from)*(1-Math.pow(1-p,3));el.textContent=nf(v,d);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var last=null,usos=0,tm=null;
+function render(){
+ var r=calc();last=r;
+ tween('pa',r.pa,0);tween('pb',r.pb,0);tween('ka',r.kWp,1);tween('na',r.mods,0);tween('sa',r.mods*AREA,0);tween('ga',r.G/1000,1);tween('ea',r.A/12,0);tween('eb',r.B/12,0);tween('bb',r.bat,0);
+ $('ma').style.width=r.pa+'%';$('mb').style.width=r.pb+'%';
+}
+function btns(id,arr,sel,fn){var h=$(id);h.innerHTML=arr.map(function(a,i){return '<button type="button" class="opt" data-i="'+i+'" aria-pressed="'+sel(i)+'">'+a[1]+'</button>'}).join('');}
+function drawOpts(){btns('osec',SEC,function(i){return i===st.sec});btns('ocov',COV,function(i){return COV[i][0]===st.cov})}
+function touch(){render();clearTimeout(tm);tm=setTimeout(function(){if(usos<6&&last){usos++;lg({e:'uso',sector:SEC[st.sec][1],kwh_mes:st.kwh,cobertura:st.cov,kwp:+last.kWp.toFixed(2),paneles:last.mods,red_A:last.pa,red_B:last.pb})}},2500)}
+$('osec').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.sec=+b.dataset.i;st.kwh=SEC[st.sec][2];$('kwn').value=st.kwh;$('kwr').value=k2p(st.kwh);drawOpts();touch()});
+$('ocov').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.cov=COV[+b.dataset.i][0];drawOpts();touch()});
+$('kwn').addEventListener('input',function(){var v=Math.max(100,Math.min(500000,+this.value||0));if(!v)return;st.kwh=v;$('kwr').value=k2p(v);touch()});
+$('kwr').addEventListener('input',function(){st.kwh=p2k(+this.value);$('kwn').value=st.kwh;touch()});
+$('kwn').value=st.kwh;$('kwr').value=k2p(st.kwh);drawOpts();render();
+var seen=false,cs=document.getElementById('calculadora');
+if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!seen){seen=true;lg({e:'vista'});o.disconnect()}},{threshold:.3}).observe(cs)}
+var sent=0;
+$('lf').addEventListener('submit',function(ev){ev.preventDefault();
+ if($('fw').value)return;
+ var n=$('fn').value.trim(),m=$('fm').value.trim(),t=$('ft').value.trim(),l=$('fl').value.trim(),er=$('fe');
+ if(n.length<2){er.textContent='Escribí tu nombre.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){er.textContent='Revisá el email.';return}
+ if(t&&t.replace(/\D/g,'').length<8){er.textContent='Revisá el teléfono: faltan dígitos.';return}
+ if(Date.now()-sent<20000)return;sent=Date.now();er.textContent='';
+ var r=last||calc();
+ lg({e:'contacto',nombre:n,email:m,tel:t,localidad:l,sector:SEC[st.sec][1],kwh_mes:st.kwh,cobertura:st.cov,kwp:+r.kWp.toFixed(2),paneles:r.mods,superficie_m2:Math.round(r.mods*AREA),gen_mwh:+(r.G/1000).toFixed(1),evita_A_kwh_mes:Math.round(r.A/12),evita_B_kwh_mes:Math.round(r.B/12),red_A:r.pa,red_B:r.pb,bateria_kwh:r.bat});
+ var msg='Hola, usé la calculadora de Proyecta: '+SEC[st.sec][1]+', '+nf(st.kwh)+' kWh/mes, cubrir '+Math.round(st.cov*100)+'%. Sistema estimado: '+nf(r.kWp,1)+' kWp. Soy '+n+(l?' ('+l+')':'')+'.';
+ $('wa').href='https://wa.me/5493465592993?text='+encodeURIComponent(msg);
+ $('okm').textContent='Lo enviamos a '+m+'. Revisá tu bandeja de entrada (y spam). Te escribimos en el día. Si preferís, adelantá tu consulta por WhatsApp.';
+ $('lf1').style.display='none';$('lf2').classList.add('on');
+});
 Array.prototype.forEach.call(document.querySelectorAll('.mc'),function(a){a.addEventListener('click',function(){mm.hidden=true;bg.setAttribute('aria-expanded','false')})});
 })();
 </script>
